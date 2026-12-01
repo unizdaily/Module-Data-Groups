@@ -6,6 +6,13 @@
 // or 'list' has mixed values (the function is expected to sort only numbers).
 
 function calculateMedian(list) {
+  // I check that the input is an array first
+  // If it is null, undefined, a number, a string or an object,
+  // there is no median, so I return null instead of crashing.
+  if (!Array.isArray(list)) {
+    return null;
+  }
+
   const middleIndex = Math.floor(list.length / 2);
   const median = list.splice(middleIndex, 1)[0];
   return median;
