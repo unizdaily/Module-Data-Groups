@@ -25,6 +25,13 @@ function calculateMedian(list) {
     return null;
   }
   
+  // I sort the numbers from smallest to largest, because the median
+  // is the middle value of an ordered list.
+  // I pass (a, b) => a - b because sort() on its own compares numbers
+  // as text, so [110, 20, 0] would sort wrongly as [0, 110, 20].
+  // Sorting numbers is safe because it's my own copy, not the original list.
+  numbers.sort((a, b) => a - b);
+
   const middleIndex = Math.floor(numbers.length / 2);
   const median = numbers.splice(middleIndex, 1)[0];
   return median;
