@@ -13,8 +13,13 @@ function calculateMedian(list) {
     return null;
   }
 
-  const middleIndex = Math.floor(list.length / 2);
-  const median = list.splice(middleIndex, 1)[0];
+  // I make a new array that keeps only the items that are numbers.
+  // Strings like "apple", null and undefined are filtered out.
+  // filter() returns a new array, so the original list is not changed.
+  const numbers = list.filter((item) => typeof item === "number");
+
+  const middleIndex = Math.floor(numbers.length / 2);
+  const median = numbers.splice(middleIndex, 1)[0];
   return median;
 }
 
