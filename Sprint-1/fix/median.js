@@ -18,6 +18,13 @@ function calculateMedian(list) {
   // filter() returns a new array, so the original list is not changed.
   const numbers = list.filter((item) => typeof item === "number");
 
+  // If there are no numbers left after filtering (for example [] or
+  // ["apple", null, undefined]), there is nothing to find the median of,
+  // so I return null.
+  if (numbers.length === 0) {
+    return null;
+  }
+  
   const middleIndex = Math.floor(numbers.length / 2);
   const median = numbers.splice(middleIndex, 1)[0];
   return median;
