@@ -32,9 +32,17 @@ function calculateMedian(list) {
   // Sorting numbers is safe because it's my own copy, not the original list.
   numbers.sort((a, b) => a - b);
 
+  // I find the middle position of the sorted numbers.
   const middleIndex = Math.floor(numbers.length / 2);
-  const median = numbers.splice(middleIndex, 1)[0];
-  return median;
+  // If the count is odd (like [1, 2, 3]), there is one middle number,
+  // so I return it directly.
+  // I use numbers[middleIndex] to read the value without removing it.
+  if (numbers.length % 2 === 1) {
+    return numbers[middleIndex];
+  }
+  // If the count is even (like [1, 2, 3, 4]), there are two middle numbers,
+  // so the median is their average: (2 + 3) / 2 = 2.5
+  return (numbers[middleIndex - 1] + numbers[middleIndex]) / 2;
 }
 
 module.exports = calculateMedian;
