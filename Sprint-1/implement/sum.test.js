@@ -22,6 +22,11 @@ test("given an empty array, returns 0", () => {
 // When passed to the sum function
 // Then it should return that number
 
+// With only one number, the total is that number.
+test("given one number, returns that number", () => {
+    expect(sum([7])).toEqual(7);
+});
+
 // Given an array containing negative numbers
 // When passed to the sum function
 // Then it should still return the correct total sum
