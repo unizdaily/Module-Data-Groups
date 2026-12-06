@@ -8,11 +8,11 @@
 // refactor calculateMode by splitting up the code
 // into smaller functions using the stages above
 
-function calculateMode(list) {
-  // track frequency of each value
-  let freqs = new Map();
+// Stage 1: I count how many times each number appears.
+function countFrequencies(list) {
+  const freqs = new Map();
 
-  for (let num of list) {
+  for (const num of list) {
     if (typeof num !== "number") {
       continue;
     }
@@ -20,17 +20,27 @@ function calculateMode(list) {
     freqs.set(num, (freqs.get(num) || 0) + 1);
   }
 
-  // Find the value with the highest frequency
+  return freqs;
+}
+
+// Stage 2: I find the number with the highest count.
+// If there are no numbers, I return NaN.
+function findMostFrequent(freqs) {
   let maxFreq = 0;
-  let mode;
-  for (let [num, freq] of freqs) {
+  let mode = NaN;
+
+  for (const [num, freq] of freqs) {
     if (freq > maxFreq) {
       mode = num;
       maxFreq = freq;
     }
   }
 
-  return maxFreq === 0 ? NaN : mode;
+  return mode;
+}
+
+function calculateMode(list) {
+  return findMostFrequent(countFrequencies(list));
 }
 
 module.exports = calculateMode;
