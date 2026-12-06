@@ -44,6 +44,11 @@ test("given positive and negative numbers, returns the largest", () => {
 // When passed to the max function
 // Then it should return the closest one to zero
 
+// With negatives, the largest is the one closest to zero.
+test("given only negative numbers, returns the one closest to zero", () => {
+    expect(findMax([-50, -3, -20])).toEqual(-3);
+  });
+
 // Given an array with decimal numbers
 // When passed to the max function
 // Then it should return the largest decimal number
