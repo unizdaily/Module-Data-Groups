@@ -31,6 +31,12 @@ test("given one number, returns that number", () => {
 // When passed to the sum function
 // Then it should still return the correct total sum
 
+// I mix positive and negative numbers to check that
+// the negative ones are subtracted from the total.
+test("given negative numbers, returns the correct total", () => {
+    expect(sum([10, -5, -20])).toEqual(-15);
+});
+
 // Given an array with decimal/float numbers
 // When passed to the sum function
 // Then it should return the correct total sum
