@@ -35,6 +35,11 @@ test("given one number, returns that number", () => {
 // When passed to the max function
 // Then it should return the largest number overall
 
+// The largest overall is the highest positive number.
+test("given positive and negative numbers, returns the largest", () => {
+    expect(findMax([-10, 5, 30, -2])).toEqual(30);
+});
+
 // Given an array with just negative numbers
 // When passed to the max function
 // Then it should return the closest one to zero
