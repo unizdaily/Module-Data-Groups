@@ -25,6 +25,15 @@ test("given an empty array, it returns an empty array", () => {
 // When passed to the dedupe function
 // Then it should return a copy of the original array
 
+// I check the contents match, and that it is a new array, not the original one.
+test("given an array with no duplicates, it returns a copy", () => {
+    const input = [1, 2, 3];
+    const result = dedupe(input);
+  
+    expect(result).toEqual([1, 2, 3]);
+    expect(result).not.toBe(input);
+});
+
 // Given an array with strings or numbers
 // When passed to the dedupe function
 // Then it should remove the duplicate values, preserving the first occurence of each element
