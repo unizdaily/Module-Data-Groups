@@ -26,6 +26,11 @@ test("given an empty array, returns -Infinity", () => {
 // When passed to the max function
 // Then it should return that number
 
+// With only one number, that number is also the largest.
+test("given one number, returns that number", () => {
+    expect(findMax([7])).toEqual(7);
+});
+
 // Given an array with both positive and negative numbers
 // When passed to the max function
 // Then it should return the largest number overall
