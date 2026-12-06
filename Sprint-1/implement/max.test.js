@@ -70,3 +70,8 @@ test("ignores non-numeric values", () => {
 // Given an array with only non-number values
 // When passed to the max function
 // Then it should return the least surprising value given how it behaves for all other inputs
+
+// There are no numbers, so it behaves like an empty array.
+test("given only non-numeric values, returns -Infinity", () => {
+    expect(findMax(["hey", null, undefined])).toEqual(-Infinity);
+});
