@@ -10,3 +10,8 @@ test("parses querystring values containing =", () => {
     "equation": "x=y+1",
   });
 });
+
+// "&&" or a trailing "&" should not create an empty key.
+test("ignores empty pairs", () => {
+  expect(parseQueryString("a=1&&b=2&")).toEqual({ a: "1", b: "2" });
+});
