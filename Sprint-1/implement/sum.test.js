@@ -59,3 +59,8 @@ test("ignores non-numeric values", () => {
 // Given an array with only non-number values
 // When passed to the sum function
 // Then it should return the least surprising value given how it behaves for all other inputs
+
+// With no numbers to add, I expect 0, the same as an empty array.
+test("given only non-numeric values, returns 0", () => {
+    expect(sum(["hey", null, undefined])).toEqual(0);
+});
