@@ -37,3 +37,10 @@ test("given an array with no duplicates, it returns a copy", () => {
 // Given an array with strings or numbers
 // When passed to the dedupe function
 // Then it should remove the duplicate values, preserving the first occurence of each element
+
+// I test strings and numbers, and expect each value to stay
+// in the position where it first appeared.
+test("removes duplicates, keeping the first occurrence", () => {
+    expect(dedupe(["a", "a", "a", "b", "b", "c"])).toEqual(["a", "b", "c"]);
+    expect(dedupe([5, 1, 1, 2, 3, 2, 5, 8])).toEqual([5, 1, 2, 3, 8]);
+});
