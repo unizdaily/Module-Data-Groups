@@ -8,4 +8,4 @@ function contains(object, propertyName) {
     return Object.hasOwn(object, propertyName);
 }
 
-module.exports = contains
+module.exports = contains;
