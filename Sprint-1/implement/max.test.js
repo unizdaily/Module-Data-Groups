@@ -62,6 +62,11 @@ test("given decimal numbers, returns the largest", () => {
 // When passed to the max function
 // Then it should return the max and ignore non-numeric values
 
+// The strings are ignored, so the largest number is 60.
+test("ignores non-numeric values", () => {
+    expect(findMax(["hey", 10, "hi", 60, 10])).toEqual(60);
+});
+
 // Given an array with only non-number values
 // When passed to the max function
 // Then it should return the least surprising value given how it behaves for all other inputs
