@@ -15,3 +15,10 @@ test("parses querystring values containing =", () => {
 test("ignores empty pairs", () => {
   expect(parseQueryString("a=1&&b=2&")).toEqual({ a: "1", b: "2" });
 });
+
+// %20 is a space and %26 is "&", in both keys and values.
+test("decodes encoded keys and values", () => {
+  expect(parseQueryString("full%20name=Tom%20%26%20Jerry")).toEqual({
+    "full name": "Tom & Jerry",
+  });
+});
