@@ -20,6 +20,14 @@ const tally = require("./tally.js");
 // When passed an array of items
 // Then it should return an object containing the count for each unique item
 
+// I use items that each appear a different number of times,
+// to check that every count is correct.
+test("returns an object with the count for each unique item", () => {
+    const items = ["x", "y", "x", "z", "x", "y"];
+  
+    expect(tally(items)).toEqual({ x: 3, y: 2, z: 1 });
+});
+
 // Given an empty array
 // When passed to tally
 // Then it should return an empty object
