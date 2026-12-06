@@ -32,6 +32,11 @@ test("tally on an empty array returns an empty object", () => {
 // When passed to tally
 // Then it should return counts for each unique item
 
+// "a" appears twice, while "b" and "c" appear once each.
+test("counts each unique item", () => {
+    expect(tally(["a", "a", "b", "c"])).toEqual({ a: 2, b: 1, c: 1 });
+});
+
 // Given an invalid input like a string
 // When passed to tally
 // Then it should throw an error
