@@ -17,6 +17,14 @@ as the object doesn't contains a key of 'c'
 // When passed an object and a property name
 // Then it should return true if the object contains the property, false otherwise
 
+// I check one property that exists and one that doesn't.
+test("returns true only if the object contains the property", () => {
+    const object = { a: 1, b: 2 };
+  
+    expect(contains(object, "b")).toEqual(true);
+    expect(contains(object, "c")).toEqual(false);
+});
+
 // Given an empty object
 // When passed to contains
 // Then it should return false
