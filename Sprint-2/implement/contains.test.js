@@ -37,6 +37,11 @@ test("returns true when the property exists", () => {
 // When passed to contains with a non-existent property name
 // Then it should return false
 
+// The object has no key "c", so I expect false.
+test("returns false when the property does not exist", () => {
+    expect(contains({ a: 1, b: 2 }, "c")).toEqual(false);
+});
+
 // Given invalid parameters like an array
 // When passed to contains
 // Then it should return false or throw an error
