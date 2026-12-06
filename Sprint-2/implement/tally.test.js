@@ -40,3 +40,9 @@ test("counts each unique item", () => {
 // Given an invalid input like a string
 // When passed to tally
 // Then it should throw an error
+
+// A string is not an array, so I expect an error.
+// I wrap the call in a function so Jest can catch the error.
+test("throws an error for invalid input", () => {
+    expect(() => tally("aabc")).toThrow("tally expects an array");
+});
