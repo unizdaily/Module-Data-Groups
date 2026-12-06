@@ -45,3 +45,10 @@ test("returns false when the property does not exist", () => {
 // Given invalid parameters like an array
 // When passed to contains
 // Then it should return false or throw an error
+
+// An array has a "0" key, so this checks that I reject arrays
+// instead of just looking up the property.
+test("returns false for invalid parameters", () => {
+    expect(contains(["a", "b"], "0")).toEqual(false);
+    expect(contains(null, "a")).toEqual(false);
+});
