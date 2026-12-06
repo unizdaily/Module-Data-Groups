@@ -28,6 +28,11 @@ test("contains on empty object returns false", () => {
 // When passed to contains with an existing property name
 // Then it should return true
 
+// The object has the key "a", so I expect true.
+test("returns true when the property exists", () => {
+    expect(contains({ a: 1, b: 2 }, "a")).toEqual(true);
+});
+
 // Given an object with properties
 // When passed to contains with a non-existent property name
 // Then it should return false
