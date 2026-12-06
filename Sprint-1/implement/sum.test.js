@@ -41,6 +41,12 @@ test("given negative numbers, returns the correct total", () => {
 // When passed to the sum function
 // Then it should return the correct total sum
 
+// I use decimals that add up exactly, because some decimals
+// like 0.1 + 0.2 give a tiny rounding error in JavaScript.
+test("given decimal numbers, returns the correct total", () => {
+    expect(sum([1.5, 2.25, 3])).toEqual(6.75);
+});
+
 // Given an array containing non-number values
 // When passed to the sum function
 // Then it should ignore the non-numerical values and return the sum of the numerical elements
