@@ -8,10 +8,12 @@ function totalTill(till) {
   let total = 0;
 
   for (const [coin, quantity] of Object.entries(till)) {
-    total += coin * quantity;
+    // parseInt() reads the number at the start, so "50p" becomes 50.
+    total += parseInt(coin, 10) * quantity;
   }
 
-  return `£${total / 100}`;
+    // toFixed(2) always shows two decimal places for the pence.
+    return `£${(total / 100).toFixed(2)}`;
 }
 
 const till = {
@@ -21,11 +23,17 @@ const till = {
   "20p": 10,
 };
 const totalAmount = totalTill(till);
+module.exports = totalTill;
 
 // a) What is the target output when totalTill is called with the till object
+// The target output is "£4.40" (10p + 30p + 200p + 200p = 440p)
 
 // b) Why do we need to use Object.entries inside the for...of loop in this function?
+// A for...of loop can't loop over an object directly. Object.entries gives me an 
+// array of [coin, quantity] pairs that I can loop over.
 
 // c) What does coin * quantity evaluate to inside the for...of loop?
+// It evaluates to NaN, because coin is a string like "1p", and the "p" 
+// stops it being turned into a number.
 
 // d) Write a test for this function to check it works and then fix the implementation of totalTill
