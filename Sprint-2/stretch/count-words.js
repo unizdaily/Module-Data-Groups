@@ -26,3 +26,25 @@
 
 3. Order the results to find out which word is the most common in the input
 */
+
+function countWords(text) {
+  // I make everything lower case, remove punctuation, then split on spaces.
+  // filter() removes the empty strings left by extra spaces.
+  const words = text
+    .toLowerCase()
+    .replace(/[.,!?;:]/g, "")
+    .split(/\s+/)
+    .filter((word) => word !== "");
+
+  const counts = {};
+  for (const word of words) {
+    counts[word] = Object.hasOwn(counts, word) ? counts[word] + 1 : 1;
+  }
+
+  // I sort the [word, count] pairs from the highest count to the lowest,
+  // then turn them back into an object.
+  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  return Object.fromEntries(sorted);
+}
+
+module.exports = countWords;
